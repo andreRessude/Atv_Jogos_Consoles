@@ -23,8 +23,8 @@ class Console:
     
     # UPDATE  
     @staticmethod
-    def update_console(console):
-        cursor.execute("UPDATE console SET nomeConsole = ? WHERE idConsole = ?;", console)
+    def update_console(nomeConsole, idConsole):
+        cursor.execute("UPDATE console SET nomeConsole = ? WHERE idConsole = ?;", (nomeConsole, idConsole))
         conn.commit()
         
     # DELETE

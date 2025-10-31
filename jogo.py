@@ -25,8 +25,8 @@ class Jogo:
 
     # UPDATE  
     @staticmethod
-    def update_jogo(jogo):
-        cursor.execute("UPDATE jogo SET nomeJogo = ? WHERE idJogo = ?;", jogo)
+    def update_jogo(campo, novoValor, idJogo):
+        cursor.execute(f"UPDATE jogo SET {campo} = ? WHERE idJogo = ?;", (novoValor, idJogo))
         conn.commit()
 
     # METODO DELETE

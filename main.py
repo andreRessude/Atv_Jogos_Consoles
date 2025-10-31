@@ -50,9 +50,8 @@ while rep == 0:
             print("\n**UPDATE Console**")
             Console.search_console()
             idConsole = int(input("\nId do Console que deseja atualizar: "))
-            novoNome = input("Novo Nome para o Console: ").title()
-            console = (novoNome, idConsole)
-            Console.update_console(console)
+            novoNome = input("Novo Nome para o Console: ").title() 
+            Console.update_console(novoNome, idConsole) 
             print("Console atualizado!")
             input("\nDigite 'ENTER' para continuar...")
         
@@ -85,9 +84,32 @@ while rep == 0:
             print("\n**UPDATE Jogo**")
             Jogo.search_jogo()
             idJogo = int(input("\nId do Jogo que deseja atualizar: "))
-            novoNome = input("Novo Nome para o Console: ").title()
-            jogo = (novoNome, idJogo)
-            Jogo.update_jogo(jogo)
+            
+            print("\n1. Nome do Jogo")
+            print("2. Ano de Lançamento")
+            print("3. ID do Console")
+            
+            opcao = int(input("\nDigite o número do campo que quer atualizar: "))
+            campo = None
+            novoValor = None
+            
+            if opcao == 1:
+                campo = 'nomeJogo'
+                novoValor = input("Novo Nome do Jogo: ")
+            elif opcao == 2:
+                campo = 'anoLancamento'
+                novoValor = input("Novo Ano de Lançamento: ")
+            elif opcao == 3:
+                campo = 'consoleId'
+                print("\nConsoles:")
+                Console.search_console()
+                novoValor = int(input("Novo ID do Console: "))
+            else:
+                print("Opção de campo inválida. Retornando ao menu.")
+                input("\nDigite 'ENTER' para continuar...")
+                continue
+
+            Jogo.update_jogo(campo, novoValor, idJogo)
             print("Jogo atualizado!")
             input("\nDigite 'ENTER' para continuar...")
         
