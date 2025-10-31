@@ -13,15 +13,28 @@ class Jogo:
         cursor.execute("INSERT INTO jogo(nomeJogo, anoLancamento, consoleId) VALUES (?, ?, ?);", (self.nomeJogo, self.anoLancamento, self.consoleId, ))
         conn.commit()
     
-    # SELECT
+    # # SELECT
+    # @staticmethod
+    # def search_jogo():
+    #     cursor.execute("SELECT * FROM jogo;")
+    #     res = cursor.fetchall()
+    #     if res:
+    #         print(f"|idJogo\t|Nome\t|Lancamento\t|sIdConsole")
+    #         for res in res:
+    #             print(f"{res[0]}\t{res[1]}\t{res[2]}\t{res[3]}")
+
+    # SELECT com o JOIN
     @staticmethod
     def search_jogo():
-        cursor.execute("SELECT * FROM jogo;")
+        cursor.execute("""SELECT j.idJogo, j.nomeJogo, j.anoLancamento, c.nomeConsole
+                        FROM jogo j
+                        INNER JOIN console c 
+                        ON j.consoleId = c.idConsole;""")
         res = cursor.fetchall()
         if res:
-            print(f"|idJogo\t|Nome\t|Lancamento\t|sIdConsole")
-            for res in res:
-                print(f"{res[0]}\t{res[1]}\t{res[2]}\t{res[3]}")
+            print(f"|idJogo\t|Nome\t|Lancamento\t|Console") 
+            for row in res:
+                print(f"{row[0]}\t{row[1]}\t{row[2]}\t{row[3]}")
 
     # UPDATE  
     @staticmethod
